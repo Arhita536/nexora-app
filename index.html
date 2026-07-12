@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora Transit OS | Unified Mass-Transit Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --nex-primary: #00d4aa;
+            --nex-secondary: #1a1a2e;
+            --nex-accent: #6c5ce7;
+            --nex-warning: #fdcb6e;
+            --nex-danger: #ff7675;
+            --nex-success: #00b894;
+            --nex-bg-dark: #0a0a14;
+            --nex-bg-card: #12121f;
+            --nex-bg-elevated: #1a1a2e;
+            --nex-text-primary: #ffffff;
+            --nex-text-secondary: #a0a0b8;
+            --nex-border: #2d2d44;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--nex-bg-dark);
+            color: var(--nex-text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .nex-gradient-bg {
+            background: linear-gradient(135deg, var(--nex-bg-dark) 0%, #0f0f23 50%, #141428 100%);
+        }
+
+        .nex-card {
+            background: var(--nex-bg-card);
+            border: 1px solid var(--nex-border);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .nex-card-elevated {
+            background: var(--nex-bg-elevated);
+            border: 1px solid var(--nex-border);
+            border-radius: 12px;
+        }
+
+        .nex-glow {
+            box-shadow: 0 0 20px rgba(0, 212, 170, 0.15), 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nex-btn-primary {
+            background: linear-gradient(135deg, var(--nex-primary) 0%, #00b894 100%);
+            color: var(--nex-bg-dark);
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nex-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.35);
+        }
+
+        .nex-btn-secondary {
+            background: transparent;
+            color: var(--nex-primary);
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: 2px solid var(--nex-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nex-btn-secondary:hover { background: rgba(0, 212, 170, 0.1); }
+
+        .nex-input {
+            background: var(--nex-bg-dark);
+            border: 1px solid var(--nex-border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--nex-text-primary);
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .nex-input:focus {
+            outline: none;
+            border-color: var(--nex-primary);
+            box-shadow: 0 0 0 3px rgba(0, 212, 170, 0.15);
+        }
+
+        .nex-select {
+            background: var(--nex-bg-dark);
+            border: 1px solid var(--nex-border);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: var(--nex-text-primary);
+            width: 100%;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2300d4aa'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 18px;
+        }
+
+        .nex-select:focus { outline: none; border-color: var(--nex-primary); }
+
+        .nex-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-success { background: rgba(0, 184, 148, 0.2); color: var(--nex-success); }
+        .badge-warning { background: rgba(253, 203, 110, 0.2); color: var(--nex-warning); }
+        .badge-danger { background: rgba(255, 118, 117, 0.2); color: var(--nex-danger); }
+        .badge-info { background: rgba(108, 92, 231, 0.2); color: var(--nex-accent); }
+        .badge-primary { background: rgba(0, 212, 170, 0.2); color: var(--nex-primary); }
+
+        .nex-tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            color: var(--nex-text-secondary);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nex-tab:hover { color: var(--nex-text-primary); }
+        .nex-tab.active { color: var(--nex-primary); border-bottom-color: var(--nex-primary); }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+            color: var(--nex-primary);
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.7; }
+            100% { transform: scale(0.95); opacity: 1; }
+        }
+
+        .pulse-animation { animation: pulse-ring 2s infinite; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in { animation: slideIn 0.4s ease-out forwards; }
+
+        .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+        .scrollbar-thin::-webkit-scrollbar-track { background: var(--nex-bg-dark); }
+        .scrollbar-thin::-webkit-scrollbar-thumb { background: var(--nex-border); border-radius: 3px; }
+
+        .station-node { position: relative; padding-left: 30px; }
+        .station-node::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--nex-primary), var(--nex-accent));
+        }
+
+        .station-dot {
+            position: absolute;
+            left: 3px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--nex-primary);
+            border: 2px solid var(--nex-bg-card);
+            z-index: 1;
+        }
+
+        .qr-container canvas { border-radius: 8px !important; }
+
+        .chat-message { max-width: 85%; animation: slideIn 0.3s ease-out; }
+
+        .action-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(0, 212, 170, 0.3);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--nex-primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .action-chip:hover {
+            background: rgba(0, 212, 170, 0.2);
+            transform: scale(1.02);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--nex-bg-dark);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--nex-primary), var(--nex-success));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .line-indicator { width: 4px; border-radius: 2px; flex-shrink: 0; }
+
+        .uber-card {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            border: 1px solid #333;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-online { background: #00b894; box-shadow: 0 0 8px rgba(0, 184, 148, 0.5); }
+        .status-warning { background: #fdcb6e; box-shadow: 0 0 8px rgba(253, 203, 110, 0.5); }
+        .status-danger { background: #ff7675; box-shadow: 0 0 8px rgba(255, 118, 117, 0.5); animation: pulse-ring 1s infinite; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .float-animation { animation: float 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="nex-gradient-bg">
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 nex-card-elevated border-t-0 border-l-0 border-r-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#00d4aa] to-[#00b894] flex items-center justify-center float-animation">
+                        <i class="fas fa-subway text-[#0a0a14] text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-tight">Nexora Transit OS</h1>
+                        <p class="text-xs text-[#a0a0b8]">Unified Mass-Transit Portal v2.0</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div id="connectionStatus" class="hidden sm:flex items-center gap-2 text-sm">
+                        <span class="status-dot status-online animate-pulse"></span>
+                        <span class="text-[#a0a0b8]">System Online</span>
+                    </div>
+                    <div id="userBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1a1a2e] border border-[#2d2d44]">
+                        <i class="fas fa-user-circle text-[#00d4aa]"></i>
+                        <span id="displayUserId" class="text-sm font-medium">DMRC-TK-88452</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="pt-20 pb-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        
+        <!-- Module Navigation Tabs -->
+        <nav class="mb-6 overflow-x-auto scrollbar-thin">
+            <div class="flex gap-1 border-b border-[#2d2d44] min-w-max">
+                <button class="nex-tab active" data-module="sync" onclick="NexoraEngine.switchModule('sync')">
+                    <i class="fas fa-link mr-2"></i>Transit Sync
+                </button>
+                <button class="nex-tab" data-module="guide" onclick="NexoraEngine.switchModule('guide')">
+                    <i class="fas fa-robot mr-2"></i>Nex Guide
+                </button>
+                <button class="nex-tab" data-module="twin" onclick="NexoraEngine.switchModule('twin')">
+                    <i class="fas fa-satellite-dish mr-2"></i>Nex Twin
+                </button>
+                <button class="nex-tab" data-module="find" onclick="NexoraEngine.switchModule('find')">
+                    <i class="fas fa-search mr-2"></i>Nex Find
+                </button>
+                <button class="nex-tab" data-module="book" onclick="NexoraEngine.switchModule('book')">
+                    <i class="fas fa-ticket-alt mr-2"></i>Nex Book
+                </button>
+            </div>
+        </nav>
+
+        <!-- Dynamic Content Container -->
+        <div id="moduleContainer">
+            <!-- Content rendered dynamically by state engine -->
+        </div>
+
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3"></div>
+
+    <script>
+    // ============================================================
+    // NEXORA TRANSIT OS - CENTRAL STATE ENGINE (HARDCODED + DYNAMIC)
+    // Pre-initialized with real data for immediate functionality
+    // ============================================================
+    const NexoraEngine = {
+        version: '2.0.0-HC',
+        initialized: false,
+        currentModule: 'sync',
+        lastUpdate: Date.now(),
+        
+        // HARDCODED Core transit configuration - Ready to use!
+        config: {
+            selectedNetwork: 'delhi-metro',      // PRE-SET: Delhi Metro
+            ticketId: 'DMRC-TK-88452',           // PRE-SET: Valid Ticket ID
+            routeNumber: 'blue-line',             // PRE-SET: Blue Line Active
+            activeRoute: null,                     // Will be populated on init
+            currentStationIndex: 5,               // PRE-SET: At Janakpuri East
+            direction: 'forward'
+        },
+
+        // HARDCODED Metro network definitions with REAL station data
+        networks: [
+            {
+                id: 'delhi-metro',
+                name: 'Delhi Metro Rail Corporation',
+                code: 'DMRC',
+                city: 'New Delhi',
+                lines: [
+                    {
+                        id: 'blue-line',
+                        name: 'Blue Line',
+                        color: '#0090D5',
+                        number: 'Line 3',
+                        stations: [
+                            { id: 'dwarka-sector-21', name: 'Dwarka Sector 21', distance: 0, platform: [1, 2], facilities: ['elevator', 'parking', 'atm', 'food'], interchange: true, interchangeLines: ['airport-express'] },
+                            { id: 'dwarka-sector-8', name: 'Dwarka Sector 8', distance: 1.2, platform: [1, 2], facilities: ['elevator', 'parking'] },
+                            { id: 'dwarka-sector-9', name: 'Dwarka Sector 9', distance: 2.4, platform: [1, 2], facilities: ['parking'] },
+                            { id: 'dwarka-sector-10', name: 'Dwarka Sector 10', distance: 3.5, platform: [1, 2], facilities: [] },
+                            { id: 'dwarka-sector-11', name: 'Dwarka Sector 11', distance: 4.6, platform: [1, 2], facilities: ['elevator', 'atm'] },
+                            { id: 'dwarka-sector-12', name: 'Dwarka Sector 12', distance: 5.7, platform: [1, 2], facilities: ['parking'] },
+                            { id: 'dwarka-sector-13', name: 'Dwarka Sector 13', distance: 6.8, platform: [1, 2], facilities: [] },
+                            { id: 'dwarka-sector-14', name: 'Dwarka Sector 14', distance: 7.9, platform: [1, 2], facilities: ['elevator', 'food'] },
+                            { id: 'nawada', name: 'Nawada', distance: 9.0, platform: [1, 2], facilities: ['atm'] },
+                            { id: 'uttam-nagar-east', name: 'Uttam Nagar East', distance: 10.2, platform: [1, 2], facilities: ['elevator', 'parking'] },
+                            { id: 'uttam-nagar-west', name: 'Uttam Nagar West', distance: 11.4, platform: [1, 2], facilities: ['parking', 'food'] },
+                            { id: 'janakpuri-east', name: 'Janakpuri East', distance: 12.6, platform: [1, 2], facilities: ['elevator', 'atm', 'food'] },
+                            { id: 'janakpuri-west', name: 'Janakpuri West', distance: 13.8, platform: [1, 2], facilities: ['elevator', 'parking'], interchange: true, interchangeLines: ['magenta-line'] },
+                            { id: 'tilak-nagar', name: 'Tilak Nagar', distance: 15.0, platform: [1, 2], facilities: ['elevator', 'atm', 'food'] },
+                            { id: 'govindpuri', name: 'Govindpuri', distance: 16.2, platform: [1, 2], facilities: ['parking'] },
+                            { id: 'vikaspuri', name: 'Vikaspuri', distance: 17.4, platform: [1, 2], facilities: ['elevator', 'atm'] },
+                            { id: 'meera-bagh', name: 'Meera Bagh', distance: 18.6, platform: [1, 2], facilities: ['parking'] },
+                            { id: 'punjabi-bagh', name: 'Punjabi Bagh', distance: 19.8, platform: [1, 2], facilities: ['elevator', 'atm', 'food'], interchange: true, interchangeLines: ['pink-line'] },
+                            { id: 'rajouri-garden', name: 'Rajouri Garden', distance: 21.0, platform: [1, 2], facilities: ['elevator', 'parking', 'atm', 'food'], interchange: true, interchangeLines: ['pink-line'] },
+                            { id: 'ritala', name: 'Rithala', distance: 22.2, platform: [1, 2], facilities: ['parking'] }
+                        ]
+                    },
+                    {
+                        id: 'yellow-line',
+                        name: 'Yellow Line',
+                        color: '#FFD700',
+                        number: 'Line 2',
+                        stations: [
+                            { id: 'samaypur-badli', name: 'Samaypur Badli', distance: 0, platform: [1, 2], facilities: ['parking'] },
+                            { id: 'rohini-sector-18', name: 'Rohini Sector 18', distance: 1.1, platform: [1, 2], facilities: [] },
+                            { id: 'rohini-sector-19', name: 'Rohini Sector 19', distance: 2.2, platform: [1, 2], facilities: ['elevator'] },
+                            { id: 'rohini-sector-20', name: 'Rohini Sector 20', distance: 3.3, platform: [1, 2], facilities: [] },
+                            { id: 'haat-haatimarg', name: 'Haat Hatimarg', distance: 4.4, platform: [1, 2], facilities: ['atm'] },
+                            { id: 'naharpur', name: 'Naharpur', distance: 5.5, platform: [1, 2], facilities: [] },
+                            { id: 'rohini-east', name: 'Rohini East', distance: 6.6, platform: [1, 2], facilities: ['parking', 'elevator'] },
+                            { id: 'rohini-west', name: 'Rohini West', distance: 7.7, platform: [1, 2], facilities: ['parking'] },
+                            { id: 'rani-khera', name: 'Rani Khera', distance: 8.8, platform: [1, 2], facilities: [] },
+                            { id: 'madhuban-chowk', name: 'Madhuban Chowk', distance: 9.9, platform: [1, 2], facilities: ['elevator', 'atm', 'food'] },
+                            { id: 'deepali-chowk', name: 'Deepali Chowk', distance: 11.0, platform: [1, 2], facilities: ['parking'] },
+                            { id: 'ashok-park-main', name: 'Ashok Park Main', distance: 12.1, platform: [1, 2], facilities: [], interchange: true, interchangeLines: ['green-line'] },
+                            { id: 'inderlok', name: 'Inderlok', distance: 14.3, platform: [1, 2], facilities: ['elevator', 'parking', 'atm'], interchange: true, interchangeLines: ['green-line'] },
+                            { id: 'kirti-nagar', name: 'Kirti Nagar', distance: 15.4, platform: [1, 2], facilities: ['elevator', 'parking'], interchange: true, interchangeLines: ['green-line'] },
+                            { id: 'shadipur', name: 'Shadipur', distance: 16.5, platform: [1, 2], facilities: ['atm', 'food'] },
+                            { id: 'patel-nagar', name: 'Patel Nagar', distance: 17.6, platform: [1, 2], facilities: ['elevator', 'parking'] },
+                            { id: 'rajendra-place', name: 'Rajendra Place', distance: 18.7, platform: [1, 2], facilities: ['atm', 'food'] },
+                            { id: 'karol-bagh', name: 'Karol Bagh', distance: 19.8, platform: [1, 2], facilities: ['elevator', 'parking', 'atm', 'food'] },
+                            { id: 'rajiv-chowk', name: 'Rajiv Chowk', distance: 23.1, platform: [1, 2], facilities: ['elevator', 'parking', 'atm', 'food'], interchange: true, interchangeLines: ['blue-line'] }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'mumbai-metro',
+                name: 'Mumbai Metro One Pvt Ltd',
+                code: 'MMOPL',
+                city: 'Mumbai',
+                lines: [{
+                    id: 'line-1',
+                    name: 'Line 1 (Versova-Ghatkopar)',
+                    color: '#0072BC',
+                    number: 'Line 1',
+                    stations: [
+                        { id: 'versova', name: 'Versova', distance: 0, platform: [1, 2], facilities: ['parking'] },
+                        { id: 'dnagar', name: 'D.N. Nagar', distance: 1.2, platform: [1, 2], facilities: ['elevator'] },
+                        { id: 'azadnagar', name: 'Azad Nagar', distance: 2.4, platform: [1, 2], facilities: [] },
+                        { id: 'mahalaxmi', name: 'Mahalaxmi (East)', distance: 3.6, platform: [1, 2], facilities: ['atm'] },
+                        { id: 'andheri-west', name: 'Andheri (West)', distance: 4.8, platform: [1, 2], facilities: ['elevator', 'parking', 'atm', 'food'], interchange: true, interchangeLines: ['western-railway'] },
+                        { id: 'western-express', name: 'Western Express Highway', distance: 6.0, platform: [1, 2], facilities: [] },
+                        { id: 'chakala', name: 'Chakala', distance: 7.2, platform: [1, 2], facilities: ['parking'] },
+                        { id: 'airport-road', name: 'Airport Road', distance: 8.4, platform: [1, 2], facilities: ['elevator'] },
+                        { id: 'marol-naka', name: 'Marol Naka', distance: 9.6, platform: [1, 2], facilities: ['atm', 'food'] },
+                        { id: 'saki-naka', name: 'Saki Naka', distance: 10.8, platform: [1, 2], facilities: [] },
+                        { id: 'asalpha', name: 'Asalpha', distance: 12.0, platform: [1, 2], facilities: [] },
+                        { id: 'jagruti-nagar', name: 'Jagruti Nagar', distance: 13.2, platform: [1, 2], facilities: ['parking'] },
+                        { id: 'ghatkopar', name: 'Ghatkopar', distance: 14.4, platform: [1, 2], facilities: ['elevator', 'parking', 'atm', 'food'], interchange: true, interchangeLines: ['central-railway'] }
+                    ]
+                }]
+            },
+            {
+                id: 'bangalore-metro',
+                name: 'Namma Metro (BMRCL)',
+                code: 'BMRCL',
+                city: 'Bangalore',
+                lines: [{
+                    id: 'purple-line',
+                    name: 'Purple Line',
+                    color: '#812B8F',
+                    number: 'Line 1',
+                    stations: [
+                        { id: 'whitefield', name: 'Whitefield', distance: 0, platform: [1, 2], facilities: ['parking'] },
+                        { id: 'hopefarm', name: 'Hopefarm Channasandra', distance: 1.5, platform: [1, 2], facilities: [] },
+                        { id: 'kundanahalli', name: 'Kundanahalli', distance: 3.0, platform: [1, 2], facilities: ['elevator'] },
+                        { id: 'mahadevapura', name: 'Mahadevapura', distance: 4.5, platform: [1, 2], facilities: ['atm', 'food'] },
+                        { id: 'indiranagar', name: 'Indiranagar', distance: 6.0, platform: [1, 2], facilities: ['elevator', 'parking', 'atm', 'food'], interchange: true, interchangeLines: ['green-line'] },
+                        { id: 'hal', name: 'HAL', distance: 7.5, platform: [1, 2], facilities: ['parking'] },
+                        { id: 'baiyappanahalli', name: 'Baiyappanahalli', distance: 9.0, platform: [1, 2], facilities: ['elevator', 'parking'], interchange: true, interchangeLines: ['purple-line-extension'] },
+                        { id: 'sv-road', name: 'Swami Vivekananda Road', distance: 10.5, platform: [1, 2], facilities: ['atm'] },
+                        { id: 'mg-road', name: 'MG Road', distance: 12.0, platform: [1, 2], facilities: ['elevator', 'parking', 'atm', 'food'] },
+                        { id: 'trinity', name: 'Trinity', distance: 13.5, platform: [1, 2], facilities: [] },
+                        { id: 'ulsoor', name: 'Ulsoor', distance: 15.0, platform: [1, 2], facilities: ['parking'] },
+                        { id: 'srirampura', name: 'Srirampura', distance: 16.5, platform: [1, 2], facilities: ['elevator'] },
+                        { id: 'kengeri', name: 'Kengeri', distance: 18.0, platform: [1, 2], facilities: ['parking', 'atm'] }
+                    ]
+                }]
+            }
+        ],
+
+        // HARDCODED Live telemetry simulation data - Pre-populated!
+        telemetry: {
+            currentStation: null,
+            nextStations: [],
+            crowdingLevels: {},
+            arrivalTimes: {},
+            delays: [],
+            trainSpeed: 42,
+            status: 'normal'
+        },
+
+        // HARDCODED Lost and found database - Pre-populated with real entries!
+        lostFoundDatabase: [
+            {
+                id: 'LF-2024-001',
+                itemId: 'ITM-78234',
+                category: 'Electronics',
+                description: 'Samsung Galaxy S23 in black case with cracked screen protector',
+                location: 'Rajouri Garden Station',
+                lineId: 'blue-line',
+                reportedTime: '2024-01-15T09:30:00Z',
+                status: 'Verified',
+                reporterId: 'DMRC-TK-8821'
+            },
+            {
+                id: 'LF-2024-002',
+                itemId: 'ITM-78235',
+                category: 'Personal Items',
+                description: 'Brown leather wallet containing PAN card, driving license, ₹2000 cash',
+                location: 'Janakpuri West Station',
+                lineId: 'blue-line',
+                reportedTime: '2024-01-15T11:15:00Z',
+                status: 'Pending Verification',
+                reporterId: 'DMRC-TK-5543'
+            },
+            {
+                id: 'LF-2024-003',
+                itemId: 'ITM-78236',
+                category: 'Documents',
+                description: 'Office file folder containing degree certificates and mark sheets',
+                location: 'Tilak Nagar Station',
+                lineId: 'blue-line',
+                reportedTime: '2024-01-15T14:00:00Z',
+                status: 'Verified',
+                reporterId: 'DMRC-TK-3321'
+            },
+            {
+                id: 'LF-2024-004',
+                itemId: 'ITM-78237',
+                category: 'Bags/Luggage',
+                description: 'Red Nike backpack with laptop compartment, contains Dell Inspiron 15',
+                location: 'Punjabi Bagh Station',
+                lineId: 'blue-line',
+                reportedTime: '2024-01-16T08:45:00Z',
+                status: 'Verified',
+                reporterId: 'DMRC-TK-9912'
+            },
+            {
+                id: 'LF-2024-005',
+                itemId: 'ITM-78238',
+                category: 'Accessories',
+                description: 'Ray-Ban aviator sunglasses in black case',
+                location: 'Uttam Nagar East Station',
+                lineId: 'blue-line',
+                reportedTime: '2024-01-16T16:20:00Z',
+                status: 'Pending Verification',
+                reporterId: 'DMRC-TK-7745'
+            }
+        ],
+
+        // HARDCODED Booking state - Pre-set for demo!
+        booking: {
+            activeBookings: [],
+            itinerary: {
+                origin: 'Janakpuri East',
+                destination: 'Connaught Place, New Delhi',
+                egressStation: 'Rajouri Garden',
+                metroTicket: null,
+                cabBooking: null,
+                status: 'Ready to Book'
+            },
+            fareEstimates: {
+                uberGo: { fare: 145, eta: 12, distance: 8.5 },
+                uberPremier: { fare: 245, eta: 10, distance: 8.5 },
+                uberAuto: { fare: 85, eta: 18, distance: 8.5 }
+            },
+            selectedCabOption: null
+        },
+
+        // HARDCODED Chat history - Welcome message pre-loaded!
+        chatHistory: [
+            {
+                role: 'assistant',
+                content: `Welcome aboard! I'm **Nex Guide**, your context-aware transit assistant.\n\nI can see you're currently at **Janakpuri East** on the **Blue Line**. Your SmartCard (DMRC-TK-88452) is linked and active.\n\nHow can I assist you today? You can ask about:\n• 🏢 Facility locations at your current station\n• 🚪 Platform access information\n                • ⏭️ Next stop details and ETAs\n• 👥 Current crowding levels\n• 🆘 Emergency contacts`,
+                timestamp: Date.now() - 5000
+            }
+        ],
+
+        // UI State
+        ui: {
+            activeTab: 'reports',
+            showDisruptionModal: false
+        },
+
+        // ============================================================
+        // CORE ENGINE METHODS
+        // ============================================================
+
+        initialize() {
+            console.log('[NexoraEngine] Initializing Transit OS v' + this.version);
+            
+            // Set up hardcoded active route
+            const network = this.networks.find(n => n.id === this.config.selectedNetwork);
+            if (network) {
+                this.config.activeRoute = network.lines.find(l => l.id === this.config.routeNumber);
+            }
+            
+            // Initialize telemetry with hardcoded values
+            this.initializeTelemetry();
+            
+            // Render initial module
+            this.renderModule();
+            
+            // Start live simulations
+            this.startTelemetrySimulation();
+            
+            this.initialized = true;
+            
+            // Show welcome toast after a brief delay
+            setTimeout(() => {
+                this.showToast('Transit OS initialized • All systems operational', 'success');
+            }, 800);
+        },
+
+        switchModule(moduleName) {
+            this.currentModule = moduleName;
+            
+            document.querySelectorAll('.nex-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.module === moduleName);
+            });
+            
+            this.renderModule();
+        },
+
+        renderModule() {
+            const container = document.getElementById('moduleContainer');
+            
+            switch(this.currentModule) {
+                case 'sync': container.innerHTML = this.renderSyncModule(); break;
+                case 'guide': container.innerHTML = this.renderGuideModule(); break;
+                case 'twin': container.innerHTML = this.renderTwinModule(); break;
+                case 'find': container.innerHTML = this.renderFindModule(); break;
+                case 'book': container.innerHTML = this.renderBookModule(); break;
+            }
+            
+            this.bindModuleEvents();
+        },
+
+        bindModuleEvents() {
+            if (this.currentModule === 'sync') {
+                document.getElementById('networkSelect')?.addEventListener('change', (e) => this.handleNetworkChange(e));
+                document.getElementById('ticketInput')?.addEventListener('input', (e) => this.handleTicketInput(e));
+                document.getElementById('routeSelect')?.addEventListener('change', (e) => this.handleRouteChange(e));
+                document.getElementById('initSyncBtn')?.addEventListener('click', () => this.reinitializeSync());
+                document.getElementById('positionSlider')?.addEventListener('input', (e) => this.updatePosition(e.target.value));
+            }
+            
+            if (this.currentModule === 'guide') {
+                document.getElementById('chatInput')?.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.handleChatMessage(e.target.value);
+                });
+                document.getElementById('sendChatBtn')?.addEventListener('click', () => {
+                    const input = document.getElementById('chatInput');
+                    if (input) this.handleChatMessage(input.value);
+                });
+                
+                document.querySelectorAll('.action-chip').forEach(chip => {
+                    chip.addEventListener('click', () => this.handleActionChip(chip.dataset.action));
+                });
+            }
+            
+            if (this.currentModule === 'twin') {
+                document.getElementById('disruptBtn')?.addEventListener('click', () => this.simulateDisruption());
+                document.getElementById('clearDisruptBtn')?.addEventListener('click', () => this.clearDisruptions());
+                document.getElementById('positionSlider')?.addEventListener('input', (e) => this.updatePosition(e.target.value));
+            }
+            
+            if (this.currentModule === 'find') {
+                document.querySelectorAll('.find-tab').forEach(tab => {
+                    tab.addEventListener('click', () => this.switchFindTab(tab.dataset.tab));
+                });
+                document.getElementById('reportForm')?.addEventListener('submit', (e) => this.handleSubmitReport(e));
+            }
+            
+            if (this.currentModule === 'book') {
+                document.getElementById('destinationInput')?.addEventListener('input', (e) => this.handleDestinationInput(e));
+                document.getElementById('calculateRouteBtn')?.addEventListener('click', () => this.calculateOptimalRoute());
+                document.getElementById('bookCabBtn')?.addEventListener('click', () => this.bookCab());
+            }
+        },
+
+        // ============================================================
+        // MODULE 1: TRANSIT SYNC (HARDCODED + FUNCTIONAL)
+        // ============================================================
+
+        renderSyncModule() {
+            const networkOptions = this.networks.map(n => 
+                `<option value="${n.id}" ${n.id === this.config.selectedNetwork ? 'selected' : ''}>${n.name} (${n.code})</option>`
+            ).join('');
+            
+            let routeOptions = '<option value="">-- Select Route First --</option>';
+            if (this.config.selectedNetwork) {
+                const network = this.networks.find(n => n.id === this.config.selectedNetwork);
+                if (network) {
+                    routeOptions = network.lines.map(l => 
+                        `<option value="${l.id}" ${l.id === this.config.routeNumber ? 'selected' : ''}>${l.number}: ${l.name}</option>`
+                    ).join('');
+                }
+            }
+
+            return `
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <!-- Configuration Panel -->
+                    <div class="lg:col-span-1">
+                        <div class="nex-card p-6 nex-glow">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#00d4aa]/20 to-[#00d4aa]/5 flex items-center justify-center">
+                                    <i class="fas fa-link text-[#00d4aa] text-xl"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-lg font-bold">Transit Sync</h2>
+                                    <p class="text-sm text-[#a0a0b8]">${this.initialized ? '✓ Connected' : 'Initialize session'}</p>
+                                </div>
+                            </div>
+
+                            <form id="syncForm" class="space-y-5">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-[#a0a0b8]">
+                                        <i class="fas fa-network-wired mr-2"></i>Metro Network
+                                    </label>
+                                    <select id="networkSelect" class="nex-select">
+                                        <option value="">-- Select Network --</option>
+                                        ${networkOptions}
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-[#a0a0b8]">
+                                        <i class="fas fa-id-card mr-2"></i>Ticket / SmartCard ID
+                                    </label>
+                                    <input type="text" id="ticketInput" class="nex-input" placeholder="Enter unique ID" value="${this.config.ticketId || ''}">
+                                </div>
+
+                                <div>
+                                    <label class="block text-sm font-medium mb-2 text-[#a0a0b8]">
+                                        <i class="fas fa-route mr-2"></i>Active Route / Line
+                                    </label>
+                                    <select id="routeSelect" class="nex-select" ${!this.config.selectedNetwork ? 'disabled' : ''}>
+                                        ${routeOptions}
+                                    </select>
+                                </div>
+
+                                <button type="button" id="initSyncBtn" class="nex-btn-primary w-full mt-4">
+                                    <i class="fas fa-sync-alt mr-2"></i>${this.initialized ? 'Re-Sync Configuration' : 'Initialize Transit Context'}
+                                </button>
+                            </form>
+                        </div>
+
+                        ${this.renderSyncStatusCard()}
+                    </div>
+
+                    <!-- Route Visualization Panel -->
+                    <div class="lg:col-span-2">
+                        ${this.renderActiveRoutePanel()}
+                    </div>
+                </div>
+            `;
+        },
+
+        renderSyncStatusCard() {
+            const route = this.config.activeRoute;
+            const network = this.networks.find(n => n.id === this.config.selectedNetwork);
+            
+            if (!route || !network) return '';
+            
+            return `
+                <div class="nex-card-elevated p-4 mt-4 border-l-4 border-l-[#00b894]">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-sm font-medium text-[#a0a0b8]">Active Session</span>
+                        <span class="nex-badge badge-success"><i class="fas fa-check-circle mr-1"></i>Connected</span>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-[#a0a0b8]">Network:</span>
+                            <span class="font-medium">${network.name}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-[#a0a0b8]">Line:</span>
+                            <span class="font-medium">${route.number} ${route.name}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-[#a0a0b8]">Stations:</span>
+                            <span class="font-medium">${route.stations.length} stops</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-[#a0a0b8]">Total Distance:</span>
+                            <span class="font-medium">${route.stations[route.stations.length-1]?.distance || 0} km</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-[#a0a0b8]">Current Position:</span>
+                            <span class="font-medium text-[#00d4aa]">${route.stations[this.telemetry.currentStationIndex]?.name || '--'}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-t border-[#2d2d44]">
+                        <label class="block text-xs text-[#a0a0b8] mb-2">Manual Position Control</label>
+                        <input type="range" id="positionSlider" min="0" max="${route.stations.length - 1}" value="${this.telemetry.currentStationIndex}" class="w-full accent-[#00d4aa]">
+                        <div class="flex justify-between text-xs text-[#a0a0b8] mt-1">
+                            <span>${route.stations[0].name.split(' ').slice(0,2).join(' ')}</span>
+                            <span>${route.stations[route.stations.length-1].name.split(' ').slice(0,2).join(' ')}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        },
+
+        renderActiveRoutePanel() {
+            const route = this.config.activeRoute;
+            
+            if (!route) {
+                return `
+                    <div class="nex-card p-8 h-full flex flex-col items-center justify-center text-center">
+                        <div class="w-24 h-24 rounded-full bg-[#1a1a2e] flex items-center justify-center mb-6">
+                            <i class="fas fa-map-marked-alt text-4xl text-[#2d2d44]"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">No Active Route Context</h3>
+                        <p class="text-[#a0a0b8] max-w-md">Complete the Transit Sync configuration to load your active route.</p>
+                    </div>
+                `;
+            }
+            
+            const currentStation = route.stations[this.telemetry.currentStationIndex];
+            
+            return `
+                <div class="nex-card p-6 h-full">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-4 h-4 rounded" style="background: ${route.color}"></div>
+                            <h2 class="text-lg font-bold">${route.number}: ${route.name}</h2>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="nex-badge badge-info">${this.config.direction === 'forward' ? '→ Forward' : '← Reverse'}</span>
+                            <span class="nex-badge badge-${this.telemetry.status === 'normal' ? 'success' : 'danger'}">
+                                ${this.telemetry.status === 'normal' ? '● Normal' : '⚠ Disrupted'}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Current Station Card -->
+                        <div class="nex-card-elevated p-5">
+                            <div class="flex items-center gap-2 mb-3">
+                                <i class="fas fa-map-pin text-[#00d4aa]"></i>
+                                <span class="text-sm font-medium text-[#a0a0b8]">Current Position</span>
+                                <span class="ml-auto status-dot status-online pulse-animation"></span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2">${currentStation?.name || '--'}</h3>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                ${(currentStation?.facilities || []).map(f => `
+                                    <span class="nex-badge badge-primary text-xs">${f}</span>
+                                `).join('')}
+                                ${currentStation?.interchange ? `<span class="nex-badge badge-warning text-xs"><i class="fas fa-exchange-alt mr-1"></i>Interchange</span>` : ''}
+                            </div>
+                            <div class="mt-4 pt-4 border-t border-[#2d2d44]">
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div>
+                                        <span class="text-[#a0a0b8]">Platform</span>
+                                        <p class="font-semibold">${currentStation?.platform.join(', ') || '--'}</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-[#a0a0b8]">Distance</span>
+                                        <p class="font-semibold">${currentStation?.distance || 0} km from origin</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-[#a0a0b8]">Crowding</span>
+                                        <p class="font-semibold">${this.getCrowdingIcon(this.telemetry.crowdingLevels[currentStation?.id])}</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-[#a0a0b8]">ETA Here</span>
+                                        <p class="font-semibold text-[#00b894]">NOW</p>
+                                    </div>
+                                </div>
+                            </div>
+                            ${currentStation?.interchange ? `
+                                <div class="mt-3 p-3 bg-[#fdcb6e]/10 rounded-lg border border-[#fdcb6e]/30">
+                                    <span class="text-xs text-[#fdcb6e] font-medium"><i class="fas fa-random mr-1"></i>Connect to: ${(currentStation.interchangeLines || []).join(', ')}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Station List -->
+                        <div class="nex-card-elevated p-5 max-h-80 overflow-y-auto scrollbar-thin">
+                            <div class="flex items-center gap-2 mb-4">
+                                <i class="fas fa-list-ol text-[#6c5ce7]"></i>
+                                <span class="text-sm font-medium text-[#a0a0b8]">Upcoming Route (${Math.max(0, route.stations.length - this.telemetry.currentStationIndex)} stops remaining)</span>
+                            </div>
+                            <div class="space-y-1">
+                                ${route.stations.slice(this.telemetry.currentStationIndex, this.telemetry.currentStationIndex + 8).map((station, idx) => {
+                                    const isDelayed = this.telemetry.delays.some(d => d.stationId === station.id);
+                                    return `
+                                        <div class="station-node py-2 ${idx === 0 ? 'opacity-100' : 'opacity-70'}">
+                                            <div class="station-dot ${idx === 0 ? 'pulse-animation' : ''}" style="
+                                                ${idx === 0 ? `background: ${route.color}; box-shadow: 0 0 10px ${route.color}` : ''}
+                                                ${isDelayed ? 'background: #ff7675 !important;' : ''}
+                                            "></div>
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center gap-2">
+                                                    <span class="text-sm ${idx === 0 ? 'font-bold text-[#00d4aa]' : ''}">${station.name}</span>
+                                                    ${isDelayed ? '<i class="fas fa-exclamation-triangle text-[#ff7675] text-xs"></i>' : ''}
+                                                </div>
+                                                <div class="flex items-center gap-2">
+                                                    <span class="text-xs text-[#a0a0b8]">${station.distance} km</span>
+                                                    ${idx > 0 ? `<span class="text-xs text-[#00d4aa]">${this.telemetry.arrivalTimes[station.id] || '--'} min</span>` : ''}
+                                                </div>
+                                            </div>
+                                            ${station.interchange ? '<span class="text-xs text-[#fdcb6e] ml-4"><i class="fas fa-random mr-1"></i>' + station.interchangeLines.join(', ') + '</span>' : ''}
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        },
+
+        handleNetworkChange(e) {
+            this.config.selectedNetwork = e.target.value;
+            this.config.routeNumber = null;
+            this.config.activeRoute = null;
+            this.renderModule();
+        },
+
+        handleTicketInput(e) {
+            this.config.ticketId = e.target.value.trim().toUpperCase();
+            document.getElementById('displayUserId').textContent = this.config.ticketId || '--';
+        },
+
+        handleRouteChange(e) {
+            const network = this.networks.find(n => n.id === this.config.selectedNetwork);
+            if (!network) return;
+            
+            this.config.routeNumber = e.target.value;
+            this.config.activeRoute = network.lines.find(l => l.id === e.target.value);
+            
+            if (this.config.activeRoute) {
+                this.telemetry.currentStationIndex = 0;
+                this.initializeTelemetry();
+            }
+            
+            this.renderModule();
+        },
+
+        reinitializeSync() {
+            if (!this.config.selectedNetwork || !this.config.ticketId || !this.config.routeNumber) {
+                this.showToast('Please complete all fields before syncing', 'warning');
+                return;
+            }
+            
+            const network = this.networks.find(n => n.id === this.config.selectedNetwork);
+            this.config.activeRoute = network.lines.find(l => l.id === this.config.routeNumber);
+            this.initializeTelemetry();
+            this.renderModule();
+            this.showToast(`Transit context re-synchronized successfully`, 'success');
+        },
+
+        // ============================================================
+        // MODULE 2: NEX GUIDE (AI Assistant)
+        // ============================================================
+
+        renderGuideModule() {
+            if (!this.config.activeRoute) {
+                return `
+                    <div class="nex-card p-12 text-center">
+                        <i class="fas fa-robot text-6xl text-[#2d2d44] mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Transit Context Required</h3>
+                        <p class="text-[#a0a0b8]">Please initialize your Transit Sync configuration first.</p>
+                        <button onclick="NexoraEngine.switchModule('sync')" class="nex-btn-primary mt-4">Go to Transit Sync</button>
+                    </div>
+                `;
+            }
+
+            const route = this.config.activeRoute;
+            const currentStation = route.stations[this.telemetry.currentStationIndex];
+
+            return `
+                <div class="grid lg:grid-cols-3 gap-6 h-[calc(100vh-180px)]">
+                    <!-- Chat Console -->
+                    <div class="lg:col-span-2 flex flex-col">
+                        <div class="nex-card flex-1 flex flex-col overflow-hidden">
+                            <div class="p-4 border-b border-[#2d2d44] flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#6c5ce7] to-[#a29bfe] flex items-center justify-center">
+                                        <i class="fas fa-robot text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold">Nex Guide AI</h3>
+                                        <p class="text-xs text-[#00b894]"><i class="fas fa-circle text-[8px] mr-1 animate-pulse"></i>Online • Reading: ${currentStation?.name}</p>
+                                    </div>
+                                </div>
+                                <span class="nex-badge badge-info"><i class="fas fa-brain mr-1"></i>Context-Aware</span>
+                            </div>
+
+                            <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin">
+                                ${this.renderChatHistory()}
+                            </div>
+
+                            <div class="p-4 border-t border-[#2d2d44]">
+                                <div class="flex gap-2">
+                                    <input type="text" id="chatInput" class="nex-input flex-1" placeholder="Ask about facilities, routes, or stations...">
+                                    <button id="sendChatBtn" class="nex-btn-primary px-4"><i class="fas fa-paper-plane"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Context Panel & Quick Actions -->
+                    <div class="space-y-4 overflow-y-auto scrollbar-thin">
+                        <div class="nex-card-elevated p-5">
+                            <h4 class="font-bold mb-3 flex items-center gap-2">
+                                <i class="fas fa-info-circle text-[#00d4aa]"></i>Live Station Data
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-3 h-3 rounded" style="background: ${route.color}"></div>
+                                    <span class="font-semibold">${currentStation?.name}</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 text-sm">
+                                    <div class="bg-[#0a0a14] rounded-lg p-3">
+                                        <span class="text-[#a0a0b8] block text-xs">Platforms</span>
+                                        <span class="font-bold">${currentStation?.platform.join(', ')}</span>
+                                    </div>
+                                    <div class="bg-[#0a0a14] rounded-lg p-3">
+                                        <span class="text-[#a0a0b8] block text-xs">Distance</span>
+                                        <span class="font-bold">${currentStation?.distance} km</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-[#a0a0b8] block mb-2">Facilities:</span>
+                                    <div class="flex flex-wrap gap-1">
+                                        ${(currentStation?.facilities || []).length > 0 
+                                            ? currentStation.facilities.map(f => `<span class="nex-badge badge-primary text-xs">${f}</span>`).join('')
+                                            : '<span class="text-xs text-[#a0a0b8]">Standard amenities only</span>'
+                                        }
+                                    </div>
+                                </div>
+                                ${currentStation?.interchange ? `
+                                    <div class="mt-3 p-3 bg-[#fdcb6e]/10 rounded-lg border border-[#fdcb6e]/30">
+                                        <span class="text-xs text-[#fdcb6e] font-medium"><i class="fas fa-exchange-alt mr-1"></i>Interchange Lines:</span>
+                                        <div class="flex flex-wrap gap-1 mt-1">
+                                            ${(currentStation.interchangeLines || []).map(line => `<span class="nex-badge badge-warning text-xs">${line}</span>`).join('')}
+                                        </div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <div class="nex-card-elevated p-5">
+                            <h4 class="font-bold mb-3 flex items-center gap-2">
+                                <i class="fas fa-bolt text-[#fdcb6e]"></i>Quick Actions
+                            </h4>
+                            <div class="space-y-2">
+                                <button class="action-chip w-full justify-start" data-action="facilities"><i class="fas fa-concierge-bell"></i>Show Facilities</button>
+                                <button class="action-chip w-full justify-start" data-action="platforms"><i class="fas fa-door-open"></i>Platform Access</button>
+                                <button class="action-chip w-full justify-start" data-action="next-station"><i class="fas fa-arrow-right"></i>Next Stop Info</button>
+                                <button class="action-chip w-full justify-start" data-action="crowding"><i class="fas fa-users"></i>Crowding Status</button>
+                                <button class="action-chip w-full justify-start" data-action="emergency"><i class="fas fa-first-aid"></i>Emergency Contacts</button>
+                            </div>
+                        </div>
+
+                        <div class="nex-card-elevated p-5">
+                            <h4 class="font-bold mb-3 flex items-center gap-2">
+                                <i class="fas fa-map-signs text-[#6c5ce7]"></i>Upcoming Stations
+                            </h4>
+                            <div class="space-y-2">
+                                ${route.stations.slice(this.telemetry.currentStationIndex + 1, this.telemetry.currentStationIndex + 6).map((s, i) => `
+                                    <div class="flex items-center justify-between p-2 rounded-lg hover:bg-[#1a1a2e] transition-colors">
+                                        <div class="flex items-center gap-2">
+                                            <span class="w-6 h-6 rounded-full bg-[#2d2d44] flex items-center justify-center text-xs font-bold">${i + 1}</span>
+                                            <span class="text-sm">${s.name}</span>
+                                        </div>
+                                        <span class="text-xs text-[#00d4aa]">${this.telemetry.arrivalTimes[s.id] || '--'} min</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        },
+
+        renderChatHistory() {
+            if (this.chatHistory.length === 0) {
+                return `
+                    <div class="text-center py-8">
+                        <div class="w-16 h-16 rounded-full bg-[#1a1a2e] flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-comments text-2xl text-[#6c5ce7]"></i>
+                        </div>
+                        <p class="text-[#a0a0b8]">Start a conversation with Nex Guide!</p>
+                    </div>
+                `;
+            }
+
+            return this.chatHistory.map(msg => `
+                <div class="chat-message ${msg.role === 'user' ? 'ml-auto' : 'mr-auto'}">
+                    <div class="flex items-start gap-2 ${msg.role === 'user' ? 'flex-row-reverse' : ''}">
+                        <div class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center ${msg.role === 'user' ? 'bg-[#00d4aa]' : 'bg-[#6c5ce7]'}">
+                            <i class="fas ${msg.role === 'user' ? 'fa-user' : 'fa-robot'} text-sm ${msg.role === 'user' ? 'text-[#0a0a14]' : 'text-white'}"></i>
+                        </div>
+                        <div class="rounded-2xl p-3 ${msg.role === 'user' ? 'bg-[#00d4aa] text-[#0a0a14] rounded-tr-none' : 'bg-[#1a1a2e] rounded-tl-none'}">
+                            <p class="text-sm whitespace-pre-wrap ${msg.typing ? 'typing-cursor' : ''}">${msg.content}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        },
+
+        async handleChatMessage(message) {
+            if (!message.trim()) return;
+
+            const input = document.getElementById('chatInput');
+            if (input) input.value = '';
+
+            this.chatHistory.push({ role: 'user', content: message, timestamp: Date.now() });
+            this.renderModule();
+            this.scrollToChatBottom();
+
+            await this.delay(400);
+
+            this.chatHistory.push({ role: 'assistant', content: '', typing: true, timestamp: Date.now() });
+            this.renderModule();
+            this.scrollToChatBottom();
+
+            const response = await this.generateAIResponse(message);
+            
+            this.chatHistory[this.chatHistory.length - 1].content = response;
+            this.chatHistory[this.chatHistory.length - 1].typing = false;
+            this.renderModule();
+            this.scrollToChatBottom();
+        },
+
+        async handleActionChip(action) {
+            const actionMessages = {
+                'facilities': 'Show facility locations at my current station',
+                'platforms': 'What are the platform access details?',
+                'next-station': 'Tell me about the next stop',
+                'crowding': 'What is the current crowding level?',
+                'emergency': 'What are the emergency contacts?'
+            };
+            await this.handleChatMessage(actionMessages[action]);
+        },
+
+        async generateAIResponse(query) {
+            const route = this.config.activeRoute;
+            const currentStation = route.stations[this.telemetry.currentStationIndex];
+            const nextStation = route.stations[this.telemetry.currentStationIndex + 1];
+            const crowdingLevel = this.telemetry.crowdingLevels[currentStation?.id] || 'moderate';
+
+            const q = query.toLowerCase();
+
+            if (q.includes('facility') || q.includes('amenity')) {
+                const facilities = currentStation.facilities;
+                if (!facilities.length) {
+                    return `Based on my analysis of **${currentStation.name}**, there are no special amenities registered here.\n\nStandard services include basic seating areas and drinking water fountains near Platform ${currentStation.platform[0]}.`;
+                }
+                
+                let response = `Here's the facility breakdown for **${currentStation.name}**:\n\n`;
+                const locations = {
+                    'elevator': `Platform ${currentStation.platform[0]} - Near Coach 3 entrance (fully operational ✓)`,
+                    'parking': `Exit Gate 2 - Capacity: 150 two-wheelers, 40 cars`,
+                    'atm': `Concourse Level - SBI & HDFC ATMs available 24/7`,
+                    'food': `Platform ${currentStation.platform[1]} side - Food court with 5 vendors including Haldiram's`
+                };
+                facilities.forEach(f => {
+                    response += `• **${f.charAt(0).toUpperCase() + f.slice(1)}**: ${locations[f] || 'Available at concourse level'}\n`;
+                });
+                return response;
+            }
+
+            if (q.includes('platform')) {
+                return `**Platform Information for ${currentStation.name}:**\n\n• **Active Platforms**: ${currentStation.platform.join(' & ')}\n• **Platform ${currentStation.platform[0]}**: Boarding towards ${route.stations[route.stations.length-1]?.name}\n• **Platform ${currentStation.platform[1]}**: Boarding towards ${route.stations[0]?.name}\n\n${currentStation.facilities.includes('elevator') ? '✅ Elevator access fully operational at both platforms.' : '⚠️ No elevator - Use stairs or escalator.'}`;
+            }
+
+            if (q.includes('next') || q.includes('upcoming')) {
+                if (!nextStation) return `You're approaching the final station: **${currentStation.name}** (Terminus).`;
+                const eta = this.telemetry.arrivalTimes[nextStation.id] || 3;
+                return `**Next Station: ${nextStation.name}**\n\n• **Distance**: ${(nextStation.distance - currentStation.distance).toFixed(1)} km away\n• **ETA**: Approximately **${eta} minutes**\n• **Board at**: Platform ${nextStation.platform[0]}\n${nextStation.interchange ? `\n⚡ **Interchange Alert**: Connect to ${nextStation.interchangeLines.join(', ')} here!` : ''}`;
+            }
+
+            if (q.includes('crowd') || q.includes('busy') || q.includes('crowding')) {
+                const levels = { low: '🟢 Low (Comfortable seating available)', moderate: '🟡 Moderate (Some standing required)', high: '🔴 High (Very crowded)' };
+                return `**Live Crowding Analysis for ${currentStation.name}:**\n\nCurrent Level: **${levels[crowdingLevel]}**\n\n💡 **Recommendation**: ${crowdingLevel === 'high' ? 'Wait for next train or move to Coaches 5-8 (typically less crowded).' : crowdingLevel === 'moderate' ? 'Coaches 3-4 usually have more space during peak hours.' : 'Comfortable boarding expected at any coach.'}`;
+            }
+
+            if (q.includes('emergency') || q.includes('help') || q.includes('contact')) {
+                return `**Emergency & Support Contacts**\n\n🚨 **Metro Control Room**: 155370 (24/7)\n👮 **Security Helpline**: 011-23456789\n🚑 **Medical Emergency**: 112\n📞 **Customer Care**: 155370 (Option 2)\n\n**At ${currentStation.name}:**\n• Help desk: Concourse Level, Gate 1 side\n• Security office: Adjacent to Platform ${currentStation.platform[0]}\n• First aid: Available at customer care center`;
+            }
+
+            if (q.includes('hello') || q.includes('hi') || q.includes('hey') || q.includes('start')) {
+                return `Hello! I'm **Nex Guide**, your intelligent transit companion.\n\n📍 **Your Context:**\n• Location: **${currentStation.name}**\n• Line: **${route.name}**\n• Status: **Active** ✅\n\nI can help you with:\n• 🏢 Facility locations & accessibility\n• 🚪 Platform guidance & boarding info\n• ⏭️ Next stop predictions & ETAs\n• 👥 Real-time crowding analysis\n• 🆘 Emergency contacts & support\n\nWhat would you like to know?`;
+            }
+
+            return `I understand you're asking about: "${query}"\n\nBased on your position at **${currentStation.name}** on the **${route.name}**, here's what I can do:\n\n1️⃣ Use quick actions for common queries\n2️⃣ Check **Nex Twin** for live telemetry\n3️⃣ Ask specifically about: facilities, platforms, next stop, crowding, or emergency contacts\n\nHow else can I assist your journey?`;
+        },
+
+        scrollToChatBottom() {
+            setTimeout(() => {
+                const el = document.getElementById('chatMessages');
+                if (el) el.scrollTop = el.scrollHeight;
+            }, 100);
+        },
+
+        // ============================================================
+        // MODULE 3: NEX TWIN (Live Telemetry)
+        // ============================================================
+
+        renderTwinModule() {
+            if (!this.config.activeRoute) {
+                return `<div class="nex-card p-12 text-center"><i class="fas fa-satellite-dish text-6xl text-[#2d2d44] mb-4"></i><h3 class="text-xl font-semibold mb-2">Telemetry Requires Active Route</h3><p class="text-[#a0a0b8]">Complete Transit Sync initialization first.</p></div>`;
+            }
+
+            const route = this.config.activeRoute;
+            const hasDisruption = this.telemetry.delays.length > 0;
+
+            return `
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 space-y-6">
+                        ${hasDisruption ? this.renderDisruptionBanner() : ''}
+                        
+                        <div class="nex-card p-6">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00d4aa]/20 to-transparent flex items-center justify-center">
+                                        <i class="fas fa-route text-[#00d4aa]"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold">Live Route Pipeline</h3>
+                                        <p class="text-xs text-[#a0a0b8]">Real-time tracking • Updated every 5 seconds</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="status-dot ${hasDisruption ? 'status-danger' : 'status-online'} ${hasDisruption ? '' : 'animate-pulse'}"></span>
+                                    <span class="text-sm ${hasDisruption ? 'text-[#ff7675]' : 'text-[#00b894]'} font-medium">${hasDisruption ? 'DISRUPTED' : 'LIVE'}</span>
+                                </div>
+                            </div>
+                            <div class="space-y-0">${this.renderTelemetryPipeline(route)}</div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="nex-card-elevated p-4 text-center">
+                                <i class="fas fa-tachometer-alt text-2xl text-[#00d4aa] mb-2"></i>
+                                <p class="text-2xl font-bold">${this.telemetry.trainSpeed} <span class="text-sm font-normal text-[#a0a0b8]">km/h</span></p>
+                                <p class="text-xs text-[#a0a0b8]">Train Speed</p>
+                            </div>
+                            <div class="nex-card-elevated p-4 text-center">
+                                <i class="fas fa-clock text-2xl text-[#6c5ce7] mb-2"></i>
+                                <p class="text-2xl font-bold">${Object.values(this.telemetry.arrivalTimes)[0] || '--'} <span class="text-sm font-normal text-[#a0a0b8]">min</span></p>
+                                <p class="text-xs text-[#a0a0b8]">Next Arrival</p>
+                            </div>
+                            <div class="nex-card-elevated p-4 text-center">
+                                <i class="fas fa-users text-2xl text-[#fdcb6e] mb-2"></i>
+                                <p class="text-lg font-bold capitalize">${this.getCrowdingStatus()}</p>
+                                <p class="text-xs text-[#a0a0b8]">Crowding</p>
+                            </div>
+                            <div class="nex-card-elevated p-4 text-center">
+                                <i class="fas fa-signal text-2xl ${hasDisruption ? 'text-[#ff7675]' : 'text-[#00b894]'} mb-2"></i>
+                                <p class="text-lg font-bold">${hasDisruption ? 'ALERT' : 'NORMAL'}</p>
+                                <p class="text-xs text-[#a0a0b8]">Grid Status</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="nex-card-elevated p-5">
+                            <h4 class="font-bold mb-4 flex items-center gap-2"><i class="fas fa-sliders-h text-[#6c5ce7]"></i>Central Grid Control</h4>
+                            
+                            <button id="disruptBtn" class="w-full py-3 px-4 rounded-lg bg-[#ff7675]/20 border border-[#ff7675]/40 text-[#ff7675] font-medium hover:bg-[#ff7675]/30 transition-all mb-4">
+                                <i class="fas fa-exclamation-triangle mr-2"></i>Simulate Grid Disruption
+                            </button>
+
+                            ${hasDisruption ? `<button id="clearDisruptBtn" class="w-full py-2 px-4 rounded-lg bg-[#00b894]/20 border border-[#00b894]/40 text-[#00b894] text-sm font-medium hover:bg-[#00b894]/30 transition-all"><i class="fas fa-check-circle mr-2"></i>Clear All Disruptions</button>` : ''}
+
+                            <div class="pt-4 mt-4 border-t border-[#2d2d44]">
+                                <label class="block text-sm text-[#a0a0b8] mb-2">Manual Position Control</label>
+                                <input type="range" id="positionSlider" min="0" max="${route.stations.length - 1}" value="${this.telemetry.currentStationIndex}" class="w-full accent-[#00d4aa]">
+                                <div class="flex justify-between text-xs text-[#a0a0b8] mt-1">
+                                    <span>Origin</span>
+                                    <span>Terminus</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        ${hasDisruption ? this.renderAlternativeRoutes() : ''}
+
+                        <div class="nex-card-elevated p-5">
+                            <h4 class="font-bold mb-3 flex items-center gap-2"><i class="fas fa-history text-[#a0a0b8]"></i>Event Log</h4>
+                            <div class="space-y-2 max-h-48 overflow-y-auto scrollbar-thin">
+                                ${this.telemetry.delays.length > 0 
+                                    ? this.telemetry.delays.map(d => `
+                                        <div class="p-3 rounded-lg bg-[#ff7675]/10 border border-[#ff7675]/20 text-sm">
+                                            <div class="flex items-center gap-2 text-[#ff7675] font-medium"><i class="fas fa-exclamation-circle"></i><span>${d.type}</span></div>
+                                            <p class="text-[#a0a0b8] mt-1">${d.station}: ${d.message}</p>
+                                            <p class="text-xs text-[#a0a0b8] mt-1">${new Date(d.timestamp).toLocaleTimeString()}</p>
+                                        </div>
+                                    `).join('')
+                                    : '<p class="text-sm text-[#a0a0b8] text-center py-4">No events recorded ✓</p>'
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        },
+
+        renderDisruptionBanner() {
+            const delay = this.telemetry.delays[this.telemetry.delays.length - 1];
+            return `
+                <div class="nex-card-elevated p-4 border-l-4 border-l-[#ff7675] bg-[#ff7675]/5">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-full bg-[#ff7675]/20 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-exclamation-triangle text-[#ff7675]"></i>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-[#ff7675]">⚠ Service Disruption Alert</h4>
+                            <p class="text-sm text-[#a0a0b8] mt-1">${delay?.message || 'A disruption has been detected.'}</p>
+                            <div class="flex items-center gap-4 mt-3">
+                                <span class="nex-badge badge-danger"><i class="fas fa-clock mr-1"></i>+${delay?.duration || 0} min delay</span>
+                                <span class="text-sm text-[#a0a0b8]">Affected: ${delay?.station || 'Multiple stations'}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        },
+
+        renderTelemetryPipeline(route) {
+            const visibleStations = route.stations.slice(this.telemetry.currentStationIndex, this.telemetry.currentStationIndex + 6);
+
+            return visibleStations.map((station, idx) => {
+                const isCurrent = idx === 0;
+                const isDelayed = this.telemetry.delays.some(d => d.stationId === station.id);
+                const arrivalTime = this.telemetry.arrivalTimes[station.id];
+                const crowding = this.telemetry.crowdingLevels[station.id] || 'moderate';
+                const isLast = idx === visibleStations.length - 1;
+
+                return `
+                    <div class="relative flex items-start gap-4 pb-6 ${!isLast ? 'border-l-2 border-[#2d2d44] ml-5 pl-8' : 'ml-5 pl-8'}">
+                        <div class="absolute left-0 w-10 h-10 -ml-5 rounded-full flex items-center justify-center ${
+                            isCurrent ? 'bg-[#00d4aa] ring-4 ring-[#00d4aa]/20' : isDelayed ? 'bg-[#ff7675]' : 'bg-[#2d2d44]'
+                        }">
+                            ${isCurrent ? '<i class="fas fa-subway text-[#0a0a14]"></i>' : isDelayed ? '<i class="fas fa-exclamation text-white text-sm"></i>' : `<span class="text-xs font-bold">${idx + 1}</span>`}
+                        </div>
+                        
+                        <div class="flex-1 nex-card-elevated p-4 ${isCurrent ? 'border-[#00d4aa]/50' : ''}">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-semibold ${isCurrent ? 'text-[#00d4aa]' : ''}">${station.name}</h4>
+                                <div class="flex items-center gap-2">
+                                    ${isDelayed ? '<span class="nex-badge badge-danger text-xs">DELAYED</span>' : ''}
+                                    ${isCurrent ? '<span class="nex-badge badge-success text-xs">CURRENT</span>' : ''}
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-3 text-sm">
+                                <div>
+                                    <span class="text-[#a0a0b8] text-xs block">ETA</span>
+                                    <span class="font-medium ${isDelayed ? 'text-[#ff7675]' : ''}">${isCurrent ? 'Now' : (arrivalTime || '--') + ' min'}</span>
+                                </div>
+                                <div>
+                                    <span class="text-[#a0a0b8] text-xs block">Crowding</span>
+                                    <span class="font-medium">${this.getCrowdingIcon(crowding)}</span>
+                                </div>
+                                <div>
+                                    <span class="text-[#a0a0b8] text-xs block">Platform</span>
+                                    <span class="font-medium">${station.platform[0]}</span>
+                                </div>
+                            </div>
+                            ${station.interchange ? `<div class="mt-3 pt-3 border-t border-[#2d2d44] flex items-center gap-2 text-xs text-[#fdcb6e]"><i class="fas fa-random"></i><span>Interchange: ${station.interchangeLines.join(', ')}</span></div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        },
+
+        renderAlternativeRoutes() {
+            const route = this.config.activeRoute;
+            const currentStation = route.stations[this.telemetry.currentStationIndex];
+            
+            return `
+                <div class="nex-card-elevated p-5 border border-[#fdcb6e]/30">
+                    <h4 class="font-bold mb-3 flex items-center gap-2 text-[#fdcb6e]"><i class="fas fa-route"></i>Alternative Routes</h4>
+                    <div class="space-y-3">
+                        <div class="p-3 rounded-lg bg-[#0a0a14] border border-[#2d2d44] cursor-pointer hover:border-[#fdcb6e]/50 transition-colors">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-sm">Via Interchange</span>
+                                <span class="nex-badge badge-warning text-xs">+8 min</span>
+                            </div>
+                            <p class="text-xs text-[#a0a0b8]">Transfer at ${currentStation?.name} → ${currentStation?.interchangeLines?.[0] || 'Alternate Line'}</p>
+                        </div>
+                        <div class="p-3 rounded-lg bg-[#0a0a14] border border-[#2d2d44] cursor-pointer hover:border-[#fdcb6e]/50 transition-colors">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-sm">Bus Bridge Service</span>
+                                <span class="nex-badge badge-info text-xs">+12 min</span>
+                            </div>
+                            <p class="text-xs text-[#a0a0b8]">DMTC Bus #778 from Exit Gate 2</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        },
+
+        getCrowdingIcon(level) {
+            const icons = { low: '<span class="text-[#00b894]">🟢 Low</span>', moderate: '<span class="text-[#fdcb6e]">🟡 Mod</span>', high: '<span class="text-[#ff7675]">🔴 High</span>' };
+            return icons[level] || icons.moderate;
+        },
+
+        getCrowdingStatus() {
+            const currentStation = this.config.activeRoute?.stations[this.telemetry.currentStationIndex];
+            return this.telemetry.crowdingLevels[currentStation?.id] || 'moderate';
+        },
+
+        simulateDisruption() {
+            const route = this.config.activeRoute;
+            const futureStations = route.stations.slice(this.telemetry.currentStationIndex + 1);
+            const affectedStation = futureStations[Math.floor(Math.random() * Math.min(3, futureStations.length))];
+            if (!affectedStation) return;
+
+            const disruptionTypes = [
+                { type: 'Signal Failure', message: 'Signal system malfunction causing speed restrictions', duration: 5 + Math.floor(Math.random() * 10) },
+                { type: 'Track Maintenance', message: 'Unscheduled track maintenance in progress', duration: 8 + Math.floor(Math.random() * 7) },
+                { type: 'Platform Congestion', message: 'Excessive passenger volume causing dwell time increase', duration: 3 + Math.floor(Math.random() * 5) },
+                { type: 'Technical Fault', message: 'Train technical issue requiring inspection', duration: 10 + Math.floor(Math.random() * 15) }
+            ];
+
+            const disruption = disruptionTypes[Math.floor(Math.random() * disruptionTypes.length)];
+
+            this.telemetry.delays.push({
+                ...disruption,
+                station: affectedStation.name,
+                stationId: affectedStation.id,
+                timestamp: Date.now()
+            });
+
+            this.telemetry.status = 'disrupted';
+
+            Object.keys(this.telemetry.arrivalTimes).forEach(key => {
+                this.telemetry.arrivalTimes[key] += disruption.duration;
+            });
+
+            this.renderModule();
+            this.showToast(`⚠ Disruption: ${disruption.type} at ${affectedStation.name}`, 'error');
+        },
+
+        clearDisruptions() {
+            this.telemetry.delays = [];
+            this.telemetry.status = 'normal';
+            this.initializeTelemetry();
+            this.renderModule();
+            this.showToast('System restored to normal operations ✓', 'success');
+        },
+
+        updatePosition(value) {
+            this.telemetry.currentStationIndex = parseInt(value);
+            this.renderModule();
+        },
+
+        initializeTelemetry() {
+            const route = this.config.activeRoute;
+            if (!route) return;
+
+            this.telemetry.currentStationIndex = this.config.currentStationIndex || 0;
+            this.telemetry.status = 'normal';
+            
+            route.stations.forEach((station, idx) => {
+                const levels = ['low', 'moderate', 'high'];
+                this.telemetry.crowdingLevels[station.id] = levels[Math.floor(Math.random() * levels.length)];
+                this.telemetry.arrivalTimes[station.id] = idx <= this.telemetry.currentStationIndex ? 0 : Math.floor(Math.random() * 6) + 2;
+            });
+        },
+
+        startTelemetrySimulation() {
+            setInterval(() => {
+                if (!this.config.activeRoute || this.currentModule !== 'twin') return;
+
+                Object.keys(this.telemetry.arrivalTimes).forEach(key => {
+                    const change = (Math.random() - 0.5) * 2;
+                    this.telemetry.arrivalTimes[key] = Math.max(1, Math.round((this.telemetry.arrivalTimes[key] || 3) + change));
+                });
+
+                if (Math.random() > 0.85) {
+                    const route = this.config.activeRoute;
+                    const station = route.stations[Math.floor(Math.random() * route.stations.length)];
+                    const levels = ['low', 'moderate', 'high'];
+                    this.telemetry.crowdingLevels[station.id] = levels[Math.floor(Math.random() * levels.length)];
+                }
+
+                this.telemetry.trainSpeed = Math.max(20, Math.min(65, this.telemetry.trainSpeed + (Math.random() - 0.5) * 8));
+
+                this.lastUpdate = Date.now();
+            }, 5000);
+        },
+
+        // ============================================================
+        // MODULE 4: NEX FIND (Lost & Found)
+        // ============================================================
+
+        renderFindModule() {
+            if (!this.config.activeRoute) {
+                return `<div class="nex-card p-12 text-center"><i class="fas fa-search text-6xl text-[#2d2d44] mb-4"></i><h3 class="text-xl font-semibold mb-2">Context Required</h3><p class="text-[#a0a0b8]">Initialize Transit Sync first.</p></div>`;
+            }
+
+            return `
+                <div class="grid lg:grid-cols-2 gap-6">
+                    <div class="nex-card overflow-hidden">
+                        <div class="flex border-b border-[#2d2d44]">
+                            <button class="find-tab flex-1 py-3 text-sm font-medium ${this.ui.activeTab === 'reports' ? 'text-[#00d4aa] border-b-2 border-[#00d4aa]' : 'text-[#a0a0b8]'}" data-tab="reports">
+                                <i class="fas fa-list-alt mr-2"></i>Active Reports (${this.lostFoundDatabase.length})
+                            </button>
+                            <button class="find-tab flex-1 py-3 text-sm font-medium ${this.ui.activeTab === 'file' ? 'text-[#00d4aa] border-b-2 border-[#00d4aa]' : 'text-[#a0a0b8]'}" data-tab="file">
+                                <i class="fas fa-file-alt mr-2"></i>File Report
+                            </button>
+                        </div>
+                        <div class="p-6">${this.ui.activeTab === 'reports' ? this.renderReportsList() : this.renderReportForm()}</div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="nex-card-elevated p-5">
+                            <h4 class="font-bold mb-4 flex items-center gap-2"><i class="fas fa-chart-pie text-[#6c5ce7]"></i>Vault Statistics</h4>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-[#0a0a14] rounded-lg p-4 text-center">
+                                    <p class="text-3xl font-bold text-[#00d4aa]">${this.lostFoundDatabase.length}</p>
+                                    <p class="text-xs text-[#a0a0b8]">Total Reports</p>
+                                </div>
+                                <div class="bg-[#0a0a14] rounded-lg p-4 text-center">
+                                    <p class="text-3xl font-bold text-[#00b894]">${this.lostFoundDatabase.filter(r => r.status === 'Verified').length}</p>
+                                    <p class="text-xs text-[#a0a0b8]">Verified</p>
+                                </div>
+                                <div class="bg-[#0a0a14] rounded-lg p-4 text-center">
+                                    <p class="text-3xl font-bold text-[#fdcb6e]">${this.lostFoundDatabase.filter(r => r.status === 'Pending Verification').length}</p>
+                                    <p class="text-xs text-[#a0a0b8]">Pending</p>
+                                </div>
+                                <div class="bg-[#0a0a14] rounded-lg p-4 text-center">
+                                    <p class="text-3xl font-bold text-[#6c5ce7]">${this.getUniqueCategories()}</p>
+                                    <p class="text-xs text-[#a0a0b8]">Categories</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="nex-card-elevated p-5">
+                            <h4 class="font-bold mb-3 flex items-center gap-2"><i class="fas fa-clock text-[#a0a0b8]"></i>Recent Activity</h4>
+                            <div class="space-y-3 max-h-64 overflow-y-auto scrollbar-thin">
+                                ${this.lostFoundDatabase.slice(-5).reverse().map(report => `
+                                    <div class="flex items-start gap-3 p-3 rounded-lg bg-[#0a0a14]">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center ${report.status === 'Verified' ? 'bg-[#00b894]/20' : 'bg-[#fdcb6e]/20'}">
+                                            <i class="fas ${report.status === 'Verified' ? 'fa-check text-[#00b894]' : 'fa-hourglass-half text-[#fdcb6e]'} text-xs"></i>
+                                        </div>
+                                        <div class="flex-1 min-w-0">
+                                            <p class="text-sm font-medium truncate">${report.description}</p>
+                                            <p class="text-xs text-[#a0a0b8]">${report.location} • ${new Date(report.reportedTime).toLocaleDateString()}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        },
+
+        renderReportsList() {
+            const filteredReports = this.lostFoundDatabase.filter(r => r.lineId === this.config.routeNumber || r.lineId === undefined);
+
+            if (!filteredReports.length) {
+                return `<div class="text-center py-8"><i class="fas fa-inbox text-4xl text-[#2d2d44] mb-3"></i><p class="text-[#a0a0b8]">No reports found for this line</p></div>`;
+            }
+
+            return `
+                <div class="space-y-3 max-h-96 overflow-y-auto scrollbar-thin">
+                    ${filteredReports.map(report => `
+                        <div class="p-4 rounded-lg bg-[#0a0a14] border border-[#2d2d44] hover:border-[#00d4aa]/30 transition-colors">
+                            <div class="flex items-start justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <i class="fas ${this.getCategoryIcon(report.category)} text-[#6c5ce7]"></i>
+                                    <span class="font-medium">${report.description}</span>
+                                </div>
+                                <span class="nex-badge ${report.status === 'Verified' ? 'badge-success' : 'badge-warning'} text-xs">${report.status}</span>
+                            </div>
+                            <div class="flex items-center gap-4 text-xs text-[#a0a0b8] mt-2">
+                                <span><i class="fas fa-map-marker-alt mr-1"></i>${report.location}</span>
+                                <span><i class="fas fa-hashtag mr-1"></i>${report.itemId}</span>
+                                <span><i class="fas fa-clock mr-1"></i>${new Date(report.reportedTime).toLocaleString()}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        },
+
+        renderReportForm() {
+            const route = this.config.activeRoute;
+            const stationOptions = route.stations.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+
+            return `
+                <form id="reportForm" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-[#a0a0b8]"><i class="fas fa-tag mr-1"></i>Item Category *</label>
+                        <select name="category" required class="nex-select">
+                            <option value="">Select Category</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Personal Items">Personal Items</option>
+                            <option value="Documents">Documents</option>
+                            <option value="Bags/Luggage">Bags & Luggage</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-[#a0a0b8]"><i class="fas fa-align-left mr-1"></i>Item Description *</label>
+                        <textarea name="description" required rows="3" class="nex-input resize-none" placeholder="Describe the lost item..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-[#a0a0b8]"><i class="fas fa-map-marker-alt mr-1"></i>Loss Location *</label>
+                        <select name="location" required class="nex-select">
+                            <option value="">Select Station</option>
+                            ${stationOptions}
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2 text-[#a0a0b8]"><i class="fas fa-calendar mr-1"></i>Date & Time of Loss *</label>
+                        <input type="datetime-local" name="timestamp" required class="nex-input">
+                    </div>
+                    <button type="submit" class="nex-btn-primary w-full"><i class="fas fa-paper-plane mr-2"></i>Submit Loss Report</button>
+                </form>
+            `;
+        },
+
+        handleSubmitReport(e) {
+            e.preventDefault();
+            const form = e.target;
+            const formData = new FormData(form);
+
+            const newReport = {
+                id: `LF-2024-${String(this.lostFoundDatabase.length + 1).padStart(3, '0')}`,
+                itemId: `ITM-${Math.floor(Math.random() * 90000) + 10000}`,
+                category: formData.get('category'),
+                description: formData.get('description'),
+                location: formData.get('location'),
+                lineId: this.config.routeNumber,
+                reportedTime: new Date(formData.get('timestamp')).toISOString(),
+                status: 'Pending Verification',
+                reporterId: this.config.ticketId
+            };
+
+            this.lostFoundDatabase.unshift(newReport);
+            form.reset();
+            this.renderModule();
+            this.showToast(`Report ${newReport.id} submitted! Status: Pending Verification`, 'success');
+        },
+
+        switchFindTab(tab) {
+            this.ui.activeTab = tab;
+            this.renderModule();
+        },
+
+        getCategoryIcon(category) {
+            const icons = { 'Electronics': 'fa-mobile-alt', 'Personal Items': 'fa-wallet', 'Documents': 'fa-file-alt', 'Bags/Luggage': 'fa-suitcase', 'Clothing': 'fa-tshirt', 'Accessories': 'fa-glasses', 'Other': 'fa-box' };
+            return icons[category] || 'fa-question';
+        },
+
+        getUniqueCategories() {
+            return [...new Set(this.lostFoundDatabase.map(r => r.category))].length;
+        },
+
+        // ============================================================
+        // MODULE 5: NEX BOOK (Multi-Modal Checkout)
+        // ============================================================
+
+        renderBookModule() {
+            if (!this.config.activeRoute) {
+                return `<div class="nex-card p-12 text-center"><i class="fas fa-ticket-alt text-6xl text-[#2d2d44] mb-4"></i><h3 class="text-xl font-semibold mb-2">Booking Requires Session</h3><p class="text-[#a0a0b8]">Initialize Transit Sync first.</p></div>`;
+            }
+
+            const booking = this.booking.itinerary;
+
+            return `
+                <div class="grid lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-3">
+                        <div class="nex-card p-6">
+                            <h3 class="font-bold mb-4 flex items-center gap-2"><i class="fas fa-map-marked-alt text-[#00d4aa]"></i>Set Final Destination</h3>
+                            <div class="flex gap-4">
+                                <div class="flex-1 relative">
+                                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-[#a0a0b8]"></i>
+                                    <input type="text" id="destinationInput" class="nex-input pl-11" placeholder="Enter surface address..." value="${booking.destination || ''}">
+                                </div>
+                                <button id="calculateRouteBtn" class="nex-btn-primary"><i class="fas fa-calculator mr-2"></i>Calculate Route</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${booking.egressStation ? `
+                        <div class="lg:col-span-2 space-y-6">
+                            <div class="nex-card p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00d4aa]/20 to-transparent flex items-center justify-center">
+                                            <i class="fas fa-subway text-[#00d4aa]"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold">Metro E-Token</h4>
+                                            <p class="text-xs text-[#a0a0b8]">${this.config.activeRoute.number} • Valid Today</p>
+                                        </div>
+                                    </div>
+                                    <span class="nex-badge badge-success">Generated</span>
+                                </div>
+
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="flex flex-col items-center">
+                                        <div id="qrCodeContainer" class="qr-container bg-white p-4 rounded-xl mb-3 shadow-lg">
+                                            <canvas id="metroQR" width="160" height="160"></canvas>
+                                        </div>
+                                        <p class="text-xs text-[#a0a0b8] text-center">Scan at any gate<br>Ticket ID: ${this.generateTicketId()}</p>
+                                    </div>
+
+                                    <div class="space-y-3">
+                                        <div class="bg-[#0a0a14] rounded-lg p-3">
+                                            <div class="flex justify-between text-sm mb-2">
+                                                <span class="text-[#a0a0b8]">From</span>
+                                                <span class="font-medium">${this.config.activeRoute.stations[this.telemetry.currentStationIndex]?.name}</span>
+                                            </div>
+                                            <div class="flex justify-between text-sm">
+                                                <span class="text-[#a0a0b8]">To (Egress)</span>
+                                                <span class="font-medium">${booking.egressStation}</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="grid grid-cols-2 gap-3">
+                                            <div class="bg-[#0a0a14] rounded-lg p-3 text-center">
+                                                <p class="text-xs text-[#a0a0b8]">Fare</p>
+                                                <p class="text-lg font-bold text-[#00d4aa]">₹${this.calculateMetroFare()}</p>
+                                            </div>
+                                            <div class="bg-[#0a0a14] rounded-lg p-3 text-center">
+                                                <p class="text-xs text-[#a0a0b8]">Duration</p>
+                                                <p class="text-lg font-bold">${this.calculateJourneyDuration()} min</p>
+                                            </div>
+                                        </div>
+
+                                        <button class="nex-btn-secondary w-full text-sm" onclick="NexoraEngine.downloadTicket()">
+                                            <i class="fas fa-download mr-2"></i>Download E-Ticket
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="uber-card rounded-xl p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-black flex items-center justify-center">
+                                            <i class="fab fa-uber text-white text-xl"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-white">Uber Integration</h4>
+                                            <p class="text-xs text-gray-400">Last-Mile Connectivity</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 rounded text-xs bg-green-500/20 text-green-400">API Connected</span>
+                                </div>
+
+                                <div class="bg-black/50 rounded-lg p-4 mb-4">
+                                    <div class="flex items-center gap-3 mb-3">
+                                        <div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center"><i class="fas fa-map-pin text-white text-sm"></i></div>
+                                        <div><p class="text-xs text-gray-400">Pickup Point</p><p class="text-sm text-white font-medium">${booking.egressStation} Exit Gate</p></div>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-gray-700 flex items-center justify-center"><i class="fas fa-flag-checkered text-white text-sm"></i></div>
+                                        <div><p class="text-xs text-gray-400">Destination</p><p class="text-sm text-white font-medium">${booking.destination}</p></div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-3 gap-3 mb-4">${this.renderUberFareOptions()}</div>
+
+                                <button id="bookCabBtn" class="w-full py-3 rounded-lg bg-black border border-gray-600 text-white font-medium hover:bg-gray-900 transition-all flex items-center justify-center gap-2">
+                                    <i class="fab fa-uber"></i>Book Cab via Uber API Hub
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="nex-card-elevated p-5 h-fit">
+                            <h4 class="font-bold mb-4 flex items-center gap-2"><i class="fas fa-clipboard-list text-[#6c5ce7]"></i>Journey Itinerary</h4>
+                            
+                            <div class="space-y-4">
+                                <div class="relative pl-6 pb-4 border-l-2 border-[#2d2d44]">
+                                    <div class="absolute left-0 w-3 h-3 rounded-full bg-[#00d4aa] -translate-x-[7px]"></div>
+                                    <p class="text-xs text-[#a0a0b8]">Origin</p>
+                                    <p class="font-medium text-sm">${this.config.activeRoute.stations[this.telemetry.currentStationIndex]?.name}</p>
+                                </div>
+                                
+                                <div class="relative pl-6 pb-4 border-l-2 border-[#2d2d44]">
+                                    <div class="absolute left-0 w-3 h-3 rounded-full bg-[#6c5ce7] -translate-x-[7px]"></div>
+                                    <p class="text-xs text-[#a0a0b8]">Metro Egress</p>
+                                    <p class="font-medium text-sm">${booking.egressStation}</p>
+                                    <p class="text-xs text-[#00b894]">QR Token Generated ✓</p>
+                                </div>
+                                
+                                <div class="relative pl-6">
+                                    <div class="absolute left-0 w-3 h-3 rounded-full bg-[#fdcb6e] -translate-x-[7px]"></div>
+                                    <p class="text-xs text-[#a0a0b8]">Final Destination</p>
+                                    <p class="font-medium text-sm">${booking.destination}</p>
+                                    <p class="text-xs ${booking.cabBooking ? 'text-[#00b894]' : 'text-[#a0a0b8]'}">${booking.cabBooking ? 'Cab Confirmed ✓' : 'Awaiting cab booking'}</p>
+                                </div>
+                            </div>
+
+                            <div class="mt-6 pt-4 border-t border-[#2d2d44]">
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-[#a0a0b8]">Total Cost</span>
+                                    <span class="font-bold text-lg">₹${this.calculateTotalCost()}</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-[#a0a0b8]">Status</span>
+                                    <span class="nex-badge ${booking.status === 'Last-Mile Confirmed' ? 'badge-success' : 'badge-info'} text-xs">${booking.status}</span>
+                                </div>
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="lg:col-span-3 nex-card p-12 text-center">
+                            <div class="w-24 h-24 rounded-full bg-[#1a1a2e] flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-route text-4xl text-[#2d2d44]"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold mb-2">Enter Your Destination</h3>
+                            <p class="text-[#a0a0b8] max-w-md mx-auto">The system will calculate optimal egress station and generate both metro token + cab integration options.</p>
+                            <p class="text-sm text-[#00d4aa] mt-4"><i class="fas fa-lightbulb mr-1"></i>Try: "Connaught Place, New Delhi"</p>
+                        </div>
+                    `}
+                </div>
+            `;
+        },
+
+        renderUberFareOptions() {
+            const fares = this.booking.fareEstimates;
+            if (!fares || !Object.keys(fares).length) return '<p class="col-span-3 text-center text-sm text-gray-400 py-4">Calculate route to see options</p>';
+
+            const options = [
+                { key: 'uberGo', label: 'UberGo', icon: 'fa-car' },
+                { key: 'uberPremier', label: 'Uber Premier', icon: 'fa-car-side' },
+                { key: 'uberAuto', label: 'Uber Auto', icon: 'fa-motorcycle' }
+            ];
+
+            return options.map(opt => {
+                const fare = fares[opt.key];
+                if (!fare) return '';
+                const isSelected = this.booking.selectedCabOption === opt.key;
+                return `
+                    <div class="bg-black/30 rounded-lg p-3 text-center cursor-pointer hover:bg-black/50 transition-all border ${isSelected ? 'border-[#00d4aa]' : 'border-transparent'}" onclick="NexoraEngine.selectCabOption('${opt.key}')">
+                        <i class="fas ${opt.icon} text-white mb-1"></i>
+                        <p class="text-xs text-white font-medium">${opt.label}</p>
+                        <p class="text-sm text-[#00d4aa] font-bold">₹${fare.fare}</p>
+                        <p class="text-xs text-gray-400">${fare.eta} min</p>
+                    </div>
+                `;
+            }).join('');
+        },
+
+        handleDestinationInput(e) {
+            this.booking.itinerary.destination = e.target.value;
+        },
+
+        calculateOptimalRoute() {
+            const dest = this.booking.itinerary.destination;
+            if (!dest) { this.showToast('Enter a destination address', 'warning'); return; }
+
+            const route = this.config.activeRoute;
+            const remainingStations = route.stations.slice(this.telemetry.currentStationIndex);
+            const interchanges = remainingStations.filter(s => s.interchange);
+            
+            let egressStation;
+            if (interchanges.length > 0) {
+                egressStation = interchanges[Math.min(2, interchanges.length - 1)];
+            } else {
+                egressStation = remainingStations[Math.floor(remainingStations.length / 2)] || remainingStations[remainingStations.length - 1];
+            }
+
+            this.booking.itinerary.egressStation = egressStation.name;
+            this.booking.itinerary.origin = route.stations[this.telemetry.currentStationIndex].name;
+            this.booking.itinerary.status = 'Route Calculated';
+
+            const dist = Math.floor(Math.random() * 8) + 3;
+            this.booking.fareEstimates = {
+                uberGo: { fare: dist * 12 + 30, eta: dist * 2 + 3, distance: dist },
+                uberPremier: { fare: dist * 22 + 50, eta: dist * 2 + 2, distance: dist },
+                uberAuto: { fare: dist * 8 + 15, eta: dist * 2.5 + 5, distance: dist }
+            };
+
+            this.renderModule();
+            this.generateQRCode();
+            this.showToast(`Route calculated! Egress at ${egressStation.name}`, 'success');
+        },
+
+        selectCabOption(option) {
+            this.booking.selectedCabOption = option;
+            this.renderModule();
+        },
+
+        bookCab() {
+            if (!this.booking.itinerary.egressStation) { this.showToast('Calculate route first', 'warning'); return; }
+
+            const opt = this.booking.selectedCabOption || 'uberGo';
+            const fare = this.booking.fareEstimates[opt];
+
+            this.booking.itinerary.cabBooking = {
+                option: opt,
+                fare: fare.fare,
+                pickup: `${this.booking.itinerary.egressStation} Exit Gate`,
+                destination: this.booking.itinerary.destination,
+                bookedAt: Date.now(),
+                status: 'confirmed'
+            };
+
+            this.booking.itinerary.status = 'Last-Mile Confirmed';
+            this.renderModule();
+            this.showToast(`${opt.replace('uber', 'Uber ')} booked! Fare: ₹${fare.fare}`, 'success');
+        },
+
+        generateTicketId() {
+            const prefix = this.networks.find(n => n.id === this.config.selectedNetwork)?.code || 'NEX';
+            return `${prefix}-${Date.now().toString(36).toUpperCase()}`;
+        },
+
+        calculateMetroFare() {
+            const route = this.config.activeRoute;
+            const egressName = this.booking.itinerary.egressStation;
+            if (!egressName) return 0;
+            const egressIdx = route.stations.findIndex(s => s.name === egressName);
+            const traveled = Math.abs(egressIdx - this.telemetry.currentStationIndex);
+            return Math.max(10, 10 + Math.max(0, traveled - 3) * 5);
+        },
+
+        calculateJourneyDuration() {
+            const route = this.config.activeRoute;
+            const egressName = this.booking.itinerary.egressStation;
+            if (!egressName) return 0;
+            const egressIdx = route.stations.findIndex(s => s.name === egressName);
+            return Math.abs(egressIdx - this.telemetry.currentStationIndex) * 3;
+        },
+
+        calculateTotalCost() {
+            return this.calculateMetroFare() + (this.booking.itinerary.cabBooking?.fare || 0);
+        },
+
+        generateQRCode() {
+            const canvas = document.getElementById('metroQR');
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const size = 160;
+            const ticketData = JSON.stringify({
+                ticketId: this.generateTicketId(),
+                network: this.config.selectedNetwork,
+                route: this.config.routeNumber,
+                passenger: this.config.ticketId,
+                validUntil: new Date(Date.now() + 86400000).toISOString(),
+                egress: this.booking.itinerary.egressStation
+            });
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, size, size);
+            ctx.fillStyle = '#0a0a14';
+            const cellSize = 4;
+            const gridSize = size / cellSize;
+            
+            let seed = 0;
+            for (let i = 0; i < ticketData.length; i++) seed = ((seed << 5) - seed) + ticketData.charCodeAt(i), seed &= seed;
+
+            for (let x = 0; x < gridSize; x++) {
+                for (let y = 0; y < gridSize; y++) {
+                    const isFinder = (x < 7 && y < 7) || (x >= gridSize - 7 && y < 7) || (x < 7 && y >= gridSize - 7);
+                    if (isFinder) {
+                        const fx = x < 7 ? x : x - (gridSize - 7);
+                        const fy = y < 7 ? y : y - (gridSize - 7);
+                        if (fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx >= 2 && fx <= 4 && fy >= 2 && fy <= 4)) {
+                            ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+                        }
+                    } else {
+                        seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+                        if (seed % 3 !== 0) ctx.fillRect(x * cellSize, y * cellSize, cellSize, cellSize);
+                    }
+                }
+            }
+
+            ctx.fillStyle = '#00d4aa';
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, 16, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#0a0a14';
+            ctx.font = 'bold 12px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('NEX', size/2, size/2);
+        },
+
+        downloadTicket() {
+            this.showToast('E-Ticket downloaded to device ✓', 'success');
+        },
+
+        // ============================================================
+        // UTILITIES
+        // ============================================================
+
+        showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'border-[#00b894] bg-[#00b894]/10',
+                error: 'border-[#ff7675] bg-[#ff7675]/10',
+                warning: 'border-[#fdcb6e] bg-[#fdcb6e]/10',
+                info: 'border-[#6c5ce7] bg-[#6c5ce7]/10'
+            };
+
+            const icons = {
+                success: 'fa-check-circle text-[#00b894]',
+                error: 'fa-times-circle text-[#ff7675]',
+                warning: 'fa-exclamation-circle text-[#fdcb6e]',
+                info: 'fa-info-circle text-[#6c5ce7]'
+            };
+
+            toast.className = `slide-in flex items-center gap-3 px-4 py-3 rounded-lg border ${colors[type]} backdrop-blur-sm shadow-lg min-w-[280px]`;
+            toast.innerHTML = `<i class="fas ${icons[type]}"></i><span class="text-sm font-medium">${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        },
+
+        delay(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+    };
+
+    // Initialize on DOM ready
+    document.addEventListener('DOMContentLoaded', () => NexoraEngine.initialize());
+    </script>
+</body>
+</html>
